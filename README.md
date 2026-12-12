@@ -1,12 +1,19 @@
+<img src="assets/hepos-mark.svg" width="63" height="35" alt="">
+
 # hep
 
-`hep` is the command-line client for hepos. Use it to work in your hepos workspace, see ready
-tasks, or connect your coding assistant to hepos Gateway.
+**Your hepos workspace, from the terminal.**
+
+Install the hepos CLI to see ready tasks in Todo or connect your coding tools to hepos Gateway.
+
+[Install hep](#install) · [Latest release][release] · [Commands][commands]
+
+[release]: https://github.com/hepdevorg/homebrew-hep/releases/latest
+[commands]: https://github.com/hepdevorg/hep-cli#commands
 
 ## Install
 
-`hep` runs on macOS and Linux on Intel/AMD 64-bit and ARM64. Installing it doesn't require
-a GitHub account. You'll need access to a hepos workspace to use its products.
+Install on macOS or Linux (amd64 and arm64). No GitHub account required.
 
 ### Homebrew
 
@@ -22,14 +29,17 @@ The install command adds the `hepdevorg/hep` tap automatically. Without Homebrew
 
 ### Sign in to a workspace
 
+You'll need a hepos workspace to sign in. If you don't have one, ask your team for an
+invitation.
+
 ```sh
 hep login
-hep workspaces list
 ```
 
-Open the address `hep login` prints, confirm the device code, and select the workspace you
-want to use. The `*` in the workspace list marks your current selection. Run `hep login`
-again to select a different workspace.
+Open the address it prints, confirm the device code, and choose your workspace.
+
+Run `hep workspaces list` to check your selection. The `*` marks your current workspace.
+Run `hep login` again to switch workspaces.
 
 ### Try a product
 
@@ -88,3 +98,9 @@ If macOS blocks a binary downloaded in your browser, use Homebrew or the shell i
 Run `brew upgrade hepdevorg/hep/hep` to update. If `hep version` shows an older build,
 `command -v hep` shows which executable your shell picked. To run the Homebrew copy
 directly, use `"$(brew --prefix hep)/bin/hep" version`.
+
+## Feedback
+
+[Open a public GitHub issue](https://github.com/hepdevorg/hep-cli/issues/new) to suggest an
+improvement or report a problem. If something went wrong, include your operating system,
+the command you ran, and `hep version`. Don't include tokens or device codes.
