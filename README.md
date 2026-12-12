@@ -1,55 +1,64 @@
-<img src="assets/hepos-mark.svg" width="63" height="35" alt="">
+<picture>
+  <img src="assets/hepos-mark.svg" width="63" height="35" alt="">
+</picture>
 
 # hep
 
-**Your hepos workspace, from the terminal.**
+**See what’s ready to work on in your hepos workspace.**
 
-Install the hepos CLI to see ready tasks in Todo or connect your coding tools to hepos Gateway.
+Install `hep`, sign in, and see your team’s ready tasks without claiming anything.
 
-[Install hep](#install) · [Latest release][release] · [Commands][commands]
+[Already installed? Sign in](#getting-started) · [Command reference][commands]
 
 [release]: https://github.com/hepdevorg/homebrew-hep/releases/latest
 [commands]: https://github.com/hepdevorg/hep-cli#commands
 
 ## Install
 
-Install on macOS or Linux (amd64 and arm64). No GitHub account required.
+### 1. Install with Homebrew
 
-### Homebrew
+`hep` runs on macOS and Linux (amd64 and arm64). You don't need a GitHub account to install it.
 
 ```sh
 brew install hepdevorg/hep/hep
 hep version
 ```
 
-The install command adds the `hepdevorg/hep` tap automatically. Without Homebrew, use the
-[shell installer](#shell-installer) or [download a binary](#manual-download).
+The install command adds the `hepdevorg/hep` tap automatically. `hep version` prints the build your terminal found. Without Homebrew, use the [shell installer](#shell-installer) or [verify a downloaded binary](#manual-download), then run `hep version` before continuing.
 
 ## Getting started
 
-### Sign in to a workspace
+### 2. Sign in and choose your workspace
 
-You'll need a hepos workspace to sign in. If you don't have one, ask your team for an
-invitation.
+You'll need an invitation to a hepos workspace. The Todo example also requires Todo access in that workspace.
 
 ```sh
 hep login
 ```
 
-Open the address it prints, confirm the device code, and choose your workspace.
+Leave the terminal open. In your browser, open the address `hep` prints, confirm the device code, and choose the workspace whose tasks you want to see. Continue once `hep login` reports a successful sign-in. If the code expires, run `hep login` again.
 
-Run `hep workspaces list` to check your selection. The `*` marks your current workspace.
-Run `hep login` again to switch workspaces.
+**Optional: confirm your workspace.** You can skip this check and go straight to Todo.
 
-### Try a product
+```sh
+hep workspaces list
+```
 
-- **Todo:** Run `hep todo ready` to see tasks ready to work on. It doesn't claim a task.
-- **Gateway:** Run `hep install gateway` in a terminal and pick the coding tools you'd like
-  to configure. Use `hep install gateway --dry-run` to preview the changes without writing
-  them, or `hep status` to check what was installed.
+The `*` marks the workspace `hep` will use. If it marks the wrong one, run `hep login` again and choose the right workspace. If you can't list workspaces, use the workspace you selected in the browser.
 
-If you can't access a product, ask a workspace admin to enable it and sign in again.
-Run `hep --help` to explore the CLI, or `hep logout` to sign out.
+### 3. See what’s ready in Todo
+
+```sh
+hep todo ready
+```
+
+This prints task IDs and titles without claiming anything. `No matching items.` means there’s no ready work to show right now. If you can’t access Todo, ask a workspace admin for access and sign in again.
+
+## Next steps
+
+If you came to connect a coding tool instead, follow the [Gateway setup guide][gateway] after signing in. Run `hep --help` to explore other commands or `hep logout` to sign out.
+
+[gateway]: https://github.com/hepdevorg/hep-cli#hepos-gateway-login-mode-the-default
 
 ## Other install methods
 
@@ -71,9 +80,11 @@ The installer downloads and verifies the latest stable binary, then installs it 
 different directory, set `HEP_INSTALL_DIR` to an absolute path. To pin a version, download
 `install.sh` from that release and pass its tag, for example `sh install.sh v0.1.0`.
 
+Once `hep version` works, [sign in and choose your workspace](#getting-started).
+
 ### Manual download
 
-Open [GitHub Releases](https://github.com/hepdevorg/homebrew-hep/releases/latest).
+Open [the latest GitHub release][release].
 Download `SHA256SUMS` and the `hep_<tag>_<os>_<arch>` file for your machine to the same
 directory. Use `darwin` for macOS or `linux` for Linux, and `arm64` for Apple Silicon or
 other ARM64 systems, or `amd64` for 64-bit Intel/AMD.
@@ -92,6 +103,8 @@ fi && mkdir -p "$HOME/.local/bin" && install -m 0755 "$asset" "$HOME/.local/bin/
 
 Add `$HOME/.local/bin` to your `PATH` and run `hep version`. macOS binaries are not notarized.
 If macOS blocks a binary downloaded in your browser, use Homebrew or the shell installer instead.
+
+Once `hep version` works, [sign in and choose your workspace](#getting-started).
 
 ## Homebrew updates
 
