@@ -1,27 +1,27 @@
 class Hep < Formula
   desc "Command-line client for hepos products"
   homepage "https://github.com/hepdevorg/hep-cli"
-  version "0.1.13"
+  version "0.1.14"
 
   on_linux do
     on_intel do
-      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.13/hep_v0.1.13_linux_amd64.tar.gz"
-      sha256 "3e38082db9d351e092ff3a7c363ad597bcc25ab36552f5086ce0596a5286c546"
+      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.14/hep_v0.1.14_linux_amd64.tar.gz"
+      sha256 "ca67d0db2f57a7d4eebfed53efcab0eae4e666623949a71a973ff5b092ebd369"
     end
     on_arm do
-      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.13/hep_v0.1.13_linux_arm64.tar.gz"
-      sha256 "2d7c20cab2c06d06724f1990c205c0d7d17e66a7129a774ba1a18d9440e37917"
+      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.14/hep_v0.1.14_linux_arm64.tar.gz"
+      sha256 "8535d9f4d0f16fe0cbfaad580d04c361f3b8dd752c043deed9701b7664fb602c"
     end
   end
 
   on_macos do
     on_intel do
-      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.13/hep_v0.1.13_darwin_amd64.tar.gz"
-      sha256 "169d23ef03f91e9b98adbed96f04689ef35d68940622e2a135b154ffd736f233"
+      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.14/hep_v0.1.14_darwin_amd64.tar.gz"
+      sha256 "56063154e6618891f24e3246b4d563a0c9d93ee737d5814a1103b1fe7b466aec"
     end
     on_arm do
-      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.13/hep_v0.1.13_darwin_arm64.tar.gz"
-      sha256 "1e775bd7593b45803b3154e07ed6728bd3529ba1d2a45331df0f3cd7868818ad"
+      url "https://github.com/hepdevorg/hep-cli/releases/download/v0.1.14/hep_v0.1.14_darwin_arm64.tar.gz"
+      sha256 "76cb7e2e9dd5d4b71cd13c32f386442d30324c196b6715e5bfe598118dcdd71e"
     end
   end
 
